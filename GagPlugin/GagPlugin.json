@@ -1,0 +1,12 @@
+{
+  "Author": "Yhumi",
+  "Name": "Gag Plugin",
+  "Punchline": "A gag plugin intended to be used with Puppetmaster.",
+  "Description": "A gag plugin intended to be used with Puppetmaster.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "gag",
+    "chat",
+    "fun"
+  ]
+}

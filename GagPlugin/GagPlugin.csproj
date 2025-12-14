@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/13.1.0">
+  <PropertyGroup>
+    <Version>0.0.0.1</Version>
+    <Description>Gag Plugin.</Description>
+    <PackageProjectUrl>https://github.com/Yhumi/GagPlugin</PackageProjectUrl>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DalamudLibPath>$(appdata)\XIVLauncher\addon\Hooks\dev\</DalamudLibPath>
+    <DalamudPluginPath>$(appdata)\XIVLauncher\installedPlugins\GagPlugin\$(version)</DalamudPluginPath>
+    <DalamudDevPlugins>$(appdata)\XIVLauncher\devPlugins\GagPlugin\</DalamudDevPlugins>
+    <AssemblyName>GagPlugin</AssemblyName>
+    <RootNamespace>GagPlugin</RootNamespace>
+    <PackageId>GagPlugin</PackageId>
+    <Product>GagPlugin</Product>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+			<TargetFramework>net9.0-windows</TargetFramework>
+			<Platforms>x64</Platforms>
+			<Nullable>enable</Nullable>
+			<LangVersion>preview</LangVersion>
+			<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+			<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+			<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+			<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+			<OutputPath>bin/Release</OutputPath>
+			<NoWarn>CS1591</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+			<TargetFramework>net9.0-windows</TargetFramework>
+			<Platforms>x64</Platforms>
+			<Nullable>enable</Nullable>
+			<LangVersion>preview</LangVersion>
+			<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+			<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+			<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+			<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+			<OutputPath>$(DalamudDevPlugins)</OutputPath>
+			<NoWarn>CS1591</NoWarn>
+	</PropertyGroup>
+
+  <ItemGroup>
+    <None Include="Dalamud.Plugin.Bootstrap.targets" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ECommons" Version="3.0.1.32" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="DotNet.ReproducibleBuilds" Version="1.2.39" />
+  </ItemGroup>
+</Project>
