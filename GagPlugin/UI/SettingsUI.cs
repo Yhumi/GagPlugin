@@ -36,6 +36,7 @@ public class SettingsUI : Window, IDisposable
         if (ImGui.Checkbox("Gag Enabled###YhuGE", ref ge))
         {
             P.Config.GagEnabled = ge;
+            ChatController.ForceFallbackChannel();
             P.Config.Save();
         }
         ImGui.EndDisabled();

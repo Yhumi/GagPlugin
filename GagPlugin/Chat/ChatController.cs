@@ -118,5 +118,29 @@ namespace GagPlugin.Chat
             Svc.Log.Info($"Player gagged, falling back to channel: {fallbackChannel}, lsidx: {fallbackIndex}");
             ChangeChannelHook!.Original(thisPtr, fallbackChannel, fallbackIndex, target, setChatType);
         }
+
+        public static unsafe void ForceFallbackChannel()
+        {
+            Svc.Log.Info($"Forcing fallback channel.");
+            var fallbackChannel = (int)P.Config.FallbackChannel;
+            uint fallbackIndex = 0;
+
+            //Cwls
+            if (fallbackChannel >= 9 && fallbackChannel <= 16)
+            {
+                fallbackIndex = (uint)fallbackChannel - 9;
+                fallbackChannel = 9;
+            }
+
+            //ls
+            if (fallbackChannel >= 19 && fallbackChannel <= 26)
+            {
+                fallbackIndex = (uint)fallbackChannel - 19;
+                fallbackChannel = 19;
+            }
+
+            var target = Utf8String.FromString("");
+            RaptureShellModule.Instance()->ChangeChatChannel(fallbackChannel, fallbackIndex, target, false);
+        }
     }
 }

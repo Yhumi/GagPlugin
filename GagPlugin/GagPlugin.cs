@@ -7,6 +7,7 @@ using Dalamud.Plugin.Services;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.SimpleGui;
+using FFXIVClientStructs.FFXIV.Client.UI.Shell;
 using GagPlugin.Chat;
 using GagPlugin.UI;
 using System.IO;
@@ -125,12 +126,13 @@ public sealed class GagPlugin : IDalamudPlugin
         SettingsUI.IsOpen = true;
     }
 
-    private void EnableGagCommand(string command, string args)
+    private unsafe void EnableGagCommand(string command, string args)
     {
         if (P.Config.SafeWordUsed)
             return;
 
         P.Config.GagEnabled = true;
+        ChatController.ForceFallbackChannel();
     }
 
     private void DisableGagCommand(string command, string args)

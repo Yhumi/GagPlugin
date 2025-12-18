@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="Dalamud.NET.Sdk/13.1.0">
+<Project Sdk="Dalamud.NET.Sdk/14.0.0">
   <PropertyGroup>
-    <Version>0.0.0.1</Version>
+    <Version>0.0.2.0</Version>
     <Description>Gag Plugin.</Description>
     <PackageProjectUrl>https://github.com/Yhumi/GagPlugin</PackageProjectUrl>
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
@@ -20,7 +20,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
-			<TargetFramework>net9.0-windows</TargetFramework>
+			<TargetFramework>net10.0-windows</TargetFramework>
 			<Platforms>x64</Platforms>
 			<Nullable>enable</Nullable>
 			<LangVersion>preview</LangVersion>
@@ -33,7 +33,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-			<TargetFramework>net9.0-windows</TargetFramework>
+			<TargetFramework>net10.0-windows</TargetFramework>
 			<Platforms>x64</Platforms>
 			<Nullable>enable</Nullable>
 			<LangVersion>preview</LangVersion>
@@ -50,10 +50,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ECommons" Version="3.0.1.32" />
+    <PackageReference Include="ECommons" Version="3.1.0.3" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Update="DalamudPackager" Version="14.0.0" />
     <PackageReference Update="DotNet.ReproducibleBuilds" Version="1.2.39" />
   </ItemGroup>
 </Project>
